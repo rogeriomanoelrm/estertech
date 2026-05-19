@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ByteStore | Acessorios para computadores e celulares</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#loja" aria-label="Ir para a loja">
+        <span class="brand-mark">B</span>
+        <span>
+          <strong>ByteStore</strong>
+          <small>computador & celular</small>
+        </span>
+      </a>
+
+
+      <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrinho">
+        Carrinho
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="store-view active" id="storeView" aria-labelledby="storeTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Entrega rapida em tecnologia essencial</p>
+            <h1 id="storeTitle">Acessorios para montar seu setup sem complicacao.</h1>
+            <p>
+              Teclados, mouses, carregadores, cabos e suportes escolhidos para quem
+              trabalha, joga e vive conectado.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#catalogo">Ver produtos</a>
+            </div>
+          </div>
+        </div>
+
+        <section class="toolbar" id="catalogo" aria-label="Filtros da loja">
+          <label class="search-field">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="mouse, cabo, carregador..." />
+          </label>
+
+          <label class="select-field">
+            <span>Categoria</span>
+            <select id="categoryFilter"></select>
+          </label>
+
+          <label class="select-field">
+            <span>Ordenar</span>
+            <select id="sortSelect">
+              <option value="featured">Destaques</option>
+              <option value="priceAsc">Menor preco</option>
+              <option value="priceDesc">Maior preco</option>
+              <option value="name">Nome</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="catalog-grid" id="productGrid" aria-live="polite"></section>
+      </section>
+
+      <section class="admin-view" id="adminView" aria-labelledby="adminTitle">
+        <div class="admin-login" id="adminLogin">
+          <form class="login-box" id="adminLoginForm">
+            <p class="eyebrow">Acesso restrito</p>
+            <h1>Entrar no admin</h1>
+            <label>
+              Senha do administrador
+              <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Digite a senha" />
+            </label>
+            <button class="primary-button" type="submit">Entrar</button>
+          </form>
+        </div>
+
+        <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Painel administrativo</p>
+            <h1 id="adminTitle">Cadastro de produtos</h1>
+          </div>
+          <div class="admin-header-actions">
+            <button class="ghost-button" id="logoutAdmin" type="button">Sair do admin</button>
+            <button class="ghost-button" id="resetProducts" type="button">Restaurar exemplos</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <form class="product-form" id="productForm">
+            <input id="productId" type="hidden" />
+
+            <label>
+              Nome do produto
+              <input id="nameInput" type="text" required placeholder="Hub USB-C 7 em 1" />
+            </label>
+
+            <div class="form-row">
+              <label>
+                Preco
+                <input id="priceInput" type="number" min="1" step="0.01" required placeholder="149.90" />
+              </label>
+              <label>
+                Estoque
+                <input id="stockInput" type="number" min="0" step="1" required placeholder="18" />
+              </label>
+            </div>
+
+            <label>
+              Categoria
+              <select id="categoryInput" required>
+                <option>Computador</option>
+                <option>Celular</option>
+                <option>Gamer</option>
+                <option>Carregadores</option>
+                <option>Cabos</option>
+                <option>Organizacao</option>
+              </select>
+            </label>
+
+            <label>
+              URL da imagem
+              <input id="imageInput" type="url" required placeholder="https://..." />
+            </label>
+
+            <label>
+              Descricao
+              <textarea id="descriptionInput" rows="4" required placeholder="Descreva os beneficios e compatibilidade."></textarea>
+            </label>
+
+            <label>
+              Especificacoes
+              <input id="specInput" type="text" required placeholder="USB-C, 65W, aluminio" />
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Salvar produto</button>
+              <button class="ghost-button" id="clearForm" type="button">Limpar</button>
+            </div>
+          </form>
+
+          <section class="admin-products" aria-label="Produtos cadastrados">
+            <div class="section-title">
+              <h2>Produtos ativos</h2>
+              <span id="adminCount">0 itens</span>
+            </div>
+            <div class="admin-list" id="adminList"></div>
+          </section>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-head">
+          <h2 id="cartTitle">Carrinho</h2>
+          <button class="icon-button" id="closeCart" type="button" aria-label="Fechar carrinho">x</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">R$ 0,00</strong>
+          </div>
+          <button class="primary-button full" id="checkoutButton" type="button">Finalizar compra</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
